@@ -1,46 +1,73 @@
 @extends('layouts.master')
 
 @section('content')
-@php
-if (!isset($produk)) {
-    $produk = [
-        ['nama' => 'Sepatu', 'jumlah' => 10, 'harga' => 150000],
-        ['nama' => 'Baju', 'jumlah' => 5, 'harga' => 80000],
-        ['nama' => 'Celana', 'jumlah' => 8, 'harga' => 120000],
-        ['nama' => 'Tas', 'jumlah' => 12, 'harga' => 200000],
-    ];
-}
-@endphp
+<h1>Daftar produk kami</h1>
+<hr>
+<a href="/product/addProduct" class="btn btn-primary mb-3">Tambah Data</a>
 
-<h3>Daftar produk kami</h3>
-
-<button type="button" class="btn btn-primary btn-sm mb-3">
-    Tambah Produk
-</button>
-
-<table class="table table-bordered table-striped table-hover align-middle">
-    <thead class="table-light">
-        <tr>
-            <th scope="col" style="width: 50px;">#</th>
-            <th scope="col">Nama Produk</th>
-            <th scope="col" style="width: 120px;">Jumlah</th>
-            <th scope="col" style="width: 180px;">Harga</th>
-            <th scope="col" style="width: 180px;">Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($produk as $item)
-        <tr>
-            <th scope="row">{{ $loop->iteration }}</th>
-            <td>{{ $item['nama'] }}</td>
-            <td>{{ $item['jumlah'] }}</td>
-            <td>Rp {{ number_format($item['harga'], 0, ',', '.') }}</td>
-            <td>
-                <button type="button" class="btn btn-warning btn-sm">Edit</button>
-                <button type="button" class="btn btn-danger btn-sm">Hapus</button>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
+<div class="card">
+    <div class="card-header">
+        Produk Kami
+    </div>
+    <div class="alert alert-primary">
+        <b>Nama Toko : </b> {{ $sName }} <br>
+        <b>Alamat Toko : </b> {{ $sAddress }} <br>
+        <b>Status Toko : </b> {{ $sStatus }}
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th scope="col">No</th>
+                    <th scope="col">Nama Produk</th>
+                    <th scope="col">Stok</th>
+                    <th scope="col">Harga</th>
+                    <th scope="col">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>Mark</td>
+                    <td>10</td>
+                    <td>Rp. 12.000</td>
+                    <td>
+                        <button type="button" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-warning">Edit</button>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>Jacob</td>
+                    <td>19</td>
+                    <td>Rp. 19.000</td>
+                    <td>
+                        <button type="button" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-warning">Edit</button>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">3</th>
+                    <td>Larry the Bird</td>
+                    <td>4</td>
+                    <td>Rp. 5.000</td>
+                    <td>
+                        <button type="button" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-warning">Edit</button>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">4</th>
+                    <td>Nitro</td>
+                    <td>8</td>
+                    <td>Rp. 9.000.000</td>
+                    <td>
+                        <button type="button" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-warning">Edit</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection

@@ -1,39 +1,42 @@
 <?php
 
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SapaController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Beranda (B.1 & B.2)
+// Halaman Beranda
 Route::get('/', function () {
     return view('pages.beranda');
 });
 
-// Halaman About (B.1 & SOAL 1)
+// Halaman About
 Route::get('/about', function () {
     return view('pages.about', [
-        'nama'  => 'Pandu Satria Athariq',
+        'nama' => 'Pandu Satria Athariq',
         'kelas' => 'D4SM-48-01',
-        'nim'   => '707082400058',
+        'nim' => '707082400058',
     ]);
 });
 
-// Halaman Contact (B.1 & SOAL 1)
+// Halaman Contact
 Route::view('/contact', 'pages.contact');
 
-// Latihan Pemanasan (Page 8)
+// Modul 7 - B.1: SapaController
+Route::get('/sapa', [SapaController::class, 'index']);
+
+// Modul 7 - B.2 & B.3: ProductController
+Route::get('/product', [ProductController::class, 'getProduct']);
+Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
+
+// Modul 7 - SOAL 1: MahasiswaController
+Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+
+// Latihan Pemanasan Modul 6
 Route::get('/latihan', function () {
     $matakuliah = ['Pemrograman Web', 'Basis Data', 'UI/UX'];
-    return view('pages.latihan', ['matakuliah' => $matakuliah]);
-});
 
-// Halaman Product (B.1 & SOAL 2)
-Route::get('/product', function () {
-    $produk = [
-        ['nama' => 'Sepatu', 'jumlah' => 10, 'harga' => 150000],
-        ['nama' => 'Baju', 'jumlah' => 5, 'harga' => 80000],
-        ['nama' => 'Celana', 'jumlah' => 8, 'harga' => 120000],
-        ['nama' => 'Tas', 'jumlah' => 12, 'harga' => 200000],
-    ];
-    return view('pages.product', ['produk' => $produk]);
+    return view('pages.latihan', ['matakuliah' => $matakuliah]);
 });
 
 // Rute modul sebelumnya
