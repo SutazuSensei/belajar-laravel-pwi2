@@ -22,28 +22,21 @@ Route::get('/about', function () {
 // Halaman Contact
 Route::view('/contact', 'pages.contact');
 
-// Modul 7 - B.1: SapaController
-Route::get('/sapa', [SapaController::class, 'index']);
-
-// Modul 7 - B.2 & B.3: ProductController
-Route::get('/product', [ProductController::class, 'getProduct']);
+// Modul 8: Route Product menggunakan method index()
+Route::get('/product', [ProductController::class, 'index']);
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 
-// Modul 7 - SOAL 1: MahasiswaController
+// Rute modul sebelumnya
+Route::get('/sapa', [SapaController::class, 'index']);
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
-
-// Latihan Pemanasan Modul 6
 Route::get('/latihan', function () {
     $matakuliah = ['Pemrograman Web', 'Basis Data', 'UI/UX'];
 
     return view('pages.latihan', ['matakuliah' => $matakuliah]);
 });
-
-// Rute modul sebelumnya
 Route::get('/profil', function () {
     return view('pages.profil');
 });
-
 Route::get('/home', function () {
     return 'Selamat Pagi Dunia, 707082400058';
 });

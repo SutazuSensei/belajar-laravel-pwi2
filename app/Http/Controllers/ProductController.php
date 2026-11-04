@@ -3,24 +3,29 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
-    // Menampilkan halaman daftar produk
-    public function getProduct()
+    public function index()
     {
-        $data = [
-            'sName' => 'Toko Pandu Satria Athariq',
-            'sAddress' => 'Jl. Terus Jadian Kagak',
-            'sStatus' => 'Belum Pasti',
+        $data_toko = [
+            'nama_toko' => 'Toko Pandu Satria Athariq',
+            'alamat_toko' => 'Jl. Terus Jadian Kagak',
+            'status_toko' => 'Belum Pasti'
         ];
 
-        return view('pages.product', $data);
+        // kita gunakan Eloquent ORM
+        $data_product = Product::get(); // menjalankan query untuk mendapatkan semua data pada database table produk
+
+        return view('pages.product.show', [
+            'data_toko' => $data_toko,
+            'data_produk' => $data_product,
+        ]);
     }
 
-    // Menampilkan halaman tambah produk
     public function addProduct()
     {
-        return view('pages.addProduct');
+        return view('pages.product.addProduct');
     }
 }
