@@ -22,9 +22,11 @@ Route::get('/about', function () {
 // Halaman Contact
 Route::view('/contact', 'pages.contact');
 
-// Modul 8: Route Product menggunakan method index()
+// Modul 8 & 9: Route Product
 Route::get('/product', [ProductController::class, 'index']);
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
+// Memasukan data dari form yang diisikan ke dalam database (Modul 9)
+Route::post('/product', [ProductController::class, 'store']);
 
 // Rute modul sebelumnya
 Route::get('/sapa', [SapaController::class, 'index']);

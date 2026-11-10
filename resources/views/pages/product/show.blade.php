@@ -4,6 +4,11 @@
 <h1>Daftar produk kami</h1>
 <hr>
 <a href="/product/addProduct" class="btn btn-primary mb-3">Tambah Data</a>
+
+@if (session('message'))
+<div class="alert alert-success">{{session('message')}}</div>
+@endif
+
 <div class="card">
     <div class="card-header">
         Produk Kami
@@ -30,10 +35,10 @@
             <tbody>
                 @foreach ($data_produk as $item)
                 <tr>
-                    <th scope="row">{{$loop->iteration}}</th>
+                    <th scope="row">{{($data_produk->perPage() * ($data_produk->currentPage()-1)) + $loop->iteration}}</th>
                     <td>{{$item->name_product}}</td>
                     <td>{{$item->stock_product}}</td>
-                    <td>Rp. {{ number_format($item->price_product, 0, ',', '.') }}</td>
+                    <td>Rp. {{number_format($item->price_product, 0, ',', '.')}}</td>
                     <td>{{$item->desc_product}}</td>
                     <td>
                         <button type="button" class="btn btn-danger">Delete</button>
@@ -43,6 +48,15 @@
                 @endforeach
             </tbody>
         </table>
+        <div>
+            {{ $data_produk->links('pagination::bootstrap-5') }}
+            {{-- SOAL 1: Munculkan detail status data yang ada pada baris paling bawah pada tampilan produk --}}
+            <div class="card p-2 mt-2" style="max-width: 200px; font-size: 0.9rem; border: 1px solid #ced4da;">
+                <div>Halaman : {{ $data_produk->currentPage() }}</div>
+                <div>Jumlah Data : {{ $data_produk->total() }}</div>
+                <div>Data Per Halaman : {{ $data_produk->perPage() }}</div>
+            </div>
+        </div>
     </div>
 </div>
 @endsection
